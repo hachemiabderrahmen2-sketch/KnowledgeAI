@@ -16,7 +16,10 @@ app = FastAPI(title="KnowledgeAI API")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5176"],
+    allow_origins=[
+        "http://localhost:5176",
+        "https://knowledge-ai-nine.vercel.app",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
