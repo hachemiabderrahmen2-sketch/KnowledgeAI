@@ -1,6 +1,8 @@
 
-const API = "http://127.0.0.1:8003/api";
-
+const API = import.meta.env.PROD
+  ? "https://knowledgeai-sthv.onrender.com/api"
+  : "http://127.0.0.1:8003/api";
+  
 export async function getDashboard() {
   const response = await fetch(`${API}/dashboard`);
   if (!response.ok) throw new Error("Failed to load dashboard");
